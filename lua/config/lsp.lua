@@ -67,6 +67,10 @@ vim.lsp.enable { 'vtsls', 'vue_ls' } -- If using `ts_ls` replace `vtsls` to `ts_
 -- Puts `kls-classpath` on PATH: kotlin-language-server runs it to get Android AAR classes.
 vim.env.PATH = vim.fs.joinpath(vim.fn.stdpath 'config', 'bin') .. ':' .. vim.env.PATH
 
+-- Node-based servers need `node`, which is missing when nvim starts from a shell without mise activated.
+-- Appended so tools already on PATH keep priority.
+vim.env.PATH = vim.env.PATH .. ':' .. vim.fs.joinpath(vim.env.HOME, '.local/share/mise/shims')
+
 vim.lsp.config('kotlin_language_server', {
   before_init = function(params, config)
     params.initializationOptions = {
